@@ -2597,6 +2597,10 @@ function DifficultyPicker({ value, onChange }) {
 }
 
 // Top navigation between the game's modes. Review shows a count badge.
+// Google Form for player feedback (opens in a new tab so progress isn't lost).
+const FEEDBACK_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScpcnIIEaWDvYBA3pKakIYSuzqHVQYBSiJ19fMwC9fF_4u07w/viewform";
+
 function NavBar({ screen, onNavigate, reviewCount }) {
   const tabs = [
     { id: "map", label: "🪐 Sectors" },
@@ -2623,6 +2627,14 @@ function NavBar({ screen, onNavigate, reviewCount }) {
           {t.label}
         </button>
       ))}
+      <a
+        className="psl-nav-btn psl-nav-feedback"
+        href={FEEDBACK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        📡 Give Feedback
+      </a>
     </nav>
   );
 }
@@ -3480,6 +3492,11 @@ const styles = `
 .psl-nav-btn:hover{border-color:#00D9FF;color:#fff}
 .psl-nav-btn.active{background:linear-gradient(90deg,#00D9FF,#9B5CFF);color:#06061a;
   font-weight:700;border-color:transparent}
+/* Feedback button is an <a>, so reset link styling to match the nav buttons */
+.psl-nav-feedback{text-decoration:none;display:inline-flex;align-items:center;
+  border-color:#00FF8855;color:#00FF88}
+.psl-nav-feedback:hover{border-color:#00FF88;color:#00FF88;
+  box-shadow:0 0 14px #00FF8833}
 
 /* ---- Worked example ---- */
 .psl-worked{margin:12px 0;background:#0a1a14;border:1px solid #00FF8833;
